@@ -1,0 +1,78 @@
+
+#### App Requirements
+Build a single-page application (SPA) using **Next.js 14+** (App Router) with **React 18+** for the frontend. The app must be deployable to Vercel with zero configuration (use Vercel's built-in support for Next.js). Focus on simplicity, responsiveness (mobile-first with Tailwind CSS), and interactivity.
+
+**Core Features:**
+1. **Data Input & Management:**
+   - Default dataset: Load the reference Paradox '26 data on app load (hardcode as JSON in a constants file).
+   - Allow users to add/edit/delete tasks via a modal form. Fields: Task name (string), Department (string, e.g., "FR"), Start Date (date picker), End Date (date picker), Countdown from Excel (string), Countdown from Today (string, auto-calculate based on current date if possible).
+   - Group tasks by Department (use sections like in Mermaid).
+   - Support importing data from CSV/JSON files (use PapaParse library for CSV).
+   - Export Gantt as PNG/SVG (use html2canvas or a similar library).
+
+2. **Task Tables Display:**
+   - Render editable Markdown-style tables (one per department) using React Table or a simple custom table component.
+   - Columns: # (auto-increment), Task, Department, Start, End, Countdown (from Excel), Countdown (from Today).
+   - Make tables sortable by Start/End dates and filterable by Department.
+   - Highlight overdue tasks (e.g., if End < today, red background).
+   - Auto-calculate "Countdown from Today" using JavaScript Date (e.g., days remaining = Math.ceil((endDate - today) / (1000 * 60 * 60 * 24)) + " days"; handle "Completed" or "Post Paradox" as special strings).
+
+3. **Interactive Gantt Chart Visualization:**
+   - Use **Mermaid.js** (via @mermaid-js/react or mermaid library) to render the Gantt chart dynamically from the task data.
+   - Generate Mermaid code on-the-fly based on tasks: Group by "section" (Department), use Start/End dates, title as "Paradox '26 Timeline — [Departments]".
+   - Make it interactive: Zoom (date range slider), click on bars to edit task in modal, today line indicator (vertical milestone).
+   - Fallback: If Mermaid isn't suitable for interactivity, integrate **D3.js** or **react-gantt** library for a custom horizontal bar chart with timelines.
+   - Axis: Date format YYYY-MM-DD, labels as %d-%b (e.g., 20-Mar).
+   - Colors: Department-specific (e.g., FR: blue, Finance: green).
+
+4. **UI/UX Components:**
+   - **Layout:** Next.js App Router with pages: Home (dashboard with tables + Gantt), /edit (full editor mode).
+   - **Navigation:** Simple sidebar for departments, top bar with import/export buttons.
+   - **Styling:** Tailwind CSS for all styles. Dark mode toggle (using next-themes).
+   - **Forms:** Use React Hook Form + Zod for validation (e.g., ensure End > Start).
+   - **Date Handling:** Use date-fns library for formatting and calculations.
+   - **State Management:** Zustand or React Context for global task data (keep it lightweight, no Redux).
+   - **Error Handling:** Toast notifications (react-hot-toast) for saves, imports, etc.
+   - **Accessibility:** ARIA labels on charts/tables, keyboard navigation.
+
+5. **Performance & Best Practices:**
+   - Server-Side Rendering (SSR) for initial load of default data.
+   - Optimize for Vercel: Use dynamic imports for heavy libs (e.g., Mermaid, D3).
+   - TypeScript throughout (strict mode).
+   - ESLint + Prettier setup.
+   - Responsive: Charts scale on mobile (use CSS media queries).
+   - SEO: Basic meta tags for "Paradox Gantt Viewer".
+
+**Tech Stack & Dependencies:**
+- Next.js 14+, React 18+
+- Tailwind CSS
+- TypeScript
+- Libraries: @mermaid-js/mermaid (or react-gantt if needed), date-fns, react-hook-form, zod, papaparse, html2canvas, react-hot-toast, zustand, next-themes
+- No backend: All client-side (use localStorage for persistence).
+
+**Project Structure:**
+Generate the full folder structure. Key files:
+- `app/layout.tsx` (root layout with Tailwind)
+- `app/page.tsx` (home with tables + Gantt)
+- `app/edit/page.tsx` (editor)
+- `components/TaskTable.tsx` (reusable table)
+- `components/GanttChart.tsx` (Mermaid renderer)
+- `components/TaskModal.tsx` (form modal)
+- `lib/tasks.ts` (default data as JSON array, utils for Mermaid generation and date calcs)
+- `hooks/useTasks.ts` (Zustand store)
+- `tailwind.config.js`, `next.config.js`
+- `package.json` with all deps (dev + prod)
+- `README.md` with setup: `npm install`, `npm run dev`, deployment to Vercel (`vercel --prod`).
+
+**Deployment to Vercel:**
+- Include a `vercel.json` for routing (if needed).
+- In README: Steps to deploy – connect GitHub repo to Vercel, auto-deploys on push.
+
+**Output Format:**
+- Start with the project structure tree (using markdown code block).
+- Then, provide full code for each file (use ```tsx or ```json blocks).
+- End with deployment instructions and a sample screenshot description (text-based).
+- Ensure the app loads the reference data by default and renders a Gantt matching the Mermaid example.
+- Make it modular so I can extend (e.g., add more departments).
+
+Generate the entire codebase now. Be concise in comments, but ensure it's bug-free and testable.

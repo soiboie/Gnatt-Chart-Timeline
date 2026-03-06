@@ -1,0 +1,44 @@
+You are an expert full-stack developer specializing in React/Next.js applications. Your task is to generate a complete, production-ready codebase for a web application called "Paradox Gantt Viewer" that allows users to create, edit, and visualize interactive Gantt charts. The app is inspired by the following reference Gantt Chart data for "Paradox '26" event planning (provided in Markdown format below). Use this as the default dataset to seed the app.
+
+#### Reference Data (Paradox '26 Gantt Chart)
+This data comes from an Excel sheet and includes task tables for departments (FR and Finance) with columns: #, Task, Department, Start (YYYY-MM-DD), End (YYYY-MM-DD), Countdown (from Excel), Countdown (from Today). It also features a Mermaid-based Gantt visualization grouped by sections (departments).
+
+**FR Department Table:**
+| # | Task | Department | Start | End | Countdown (from Excel) | Countdown (from Today) |
+|---|------|------------|-------|-----|------------------------|------------------------|
+| 1 | Venue Allocation | FR | 2026-03-20 | 2026-04-20 | 50 days | 45 days |
+| 2 | Open Central Portal for FR Requirements | FR | 2026-04-05 | 2026-04-30 | 40 days | 55 days |
+| 3 | Looking for New Vendors for FR & Quotations | FR | 2026-02-01 | 2026-04-30 | 40 days | 55 days |
+| 4 | Approving all the FR Requirements | FR | 2026-04-25 | 2026-05-05 | 35 days | 60 days |
+| 5 | Finalise FR Vendor MoU for deals | FR | 2026-02-01 | 2026-05-15 | 25 days | 70 days |
+| 6 | Start procurement for FR Requirements | FR | 2026-04-17 | 2026-05-31 | 9 days | 86 days |
+| 7 | Inventory Reconciliation | FR | 2026-05-31 | 2026-05-31 | 9 days | 86 days |
+| 8 | Standees order | FR | 2026-05-25 | 2026-06-08 | 1 days | 94 days |
+| 9 | Trial runs and Venue readiness | FR | 2026-06-01 | 2026-06-08 | 1 days | 94 days |
+
+**Finance Department Table:**
+| # | Task | Department | Start | End | Countdown (from Excel) | Countdown (from Today) |
+|---|------|------------|-------|-----|------------------------|------------------------|
+| 1 | Intra Departmental Budget Planning | Finance | 2026-02-24 | 2026-03-02 | 100 days | Completed |
+| 2 | Post Paradox Bills Settlement and Prize disbursement. | Finance | 2026-06-14 | 2026-07-08 | Post Paradox | 124 days |
+
+**Mermaid Gantt Example:**
+
+gantt
+title Paradox '26 Timeline — FR & Finance
+dateFormat  YYYY-MM-DD
+axisFormat  %d-%b
+section FR
+Venue Allocation : 2026-03-20, 2026-04-20
+Open Central Portal for FR Requirements : 2026-04-05, 2026-04-30
+Looking for New Vendors for FR & Quotations : 2026-02-01, 2026-04-30
+Approving all the FR Requirements : 2026-04-25, 2026-05-05
+Finalise FR Vendor MoU for deals : 2026-02-01, 2026-05-15
+Start procurement for FR Requirements : 2026-04-17, 2026-05-31
+Inventory Reconciliation : 2026-05-31, 2026-05-31
+Standees order : 2026-05-25, 2026-06-08
+Trial runs and Venue readiness : 2026-06-01, 2026-06-08
+section Finance
+Intra Departmental Budget Planning : 2026-02-24, 2026-03-02
+Post Paradox Bills Settlement and Prize disbursement. : 2026-06-14, 2026-07-08
+
